@@ -11,7 +11,7 @@ export default function Orders({ orders }) {
   }, [])
 
   return (
-    <section className="px-6 md:px-16 py-10 min-h-screen">
+    <section className="page-in px-6 md:px-16 py-10 min-h-screen">
       <h1 className="text-3xl font-light">My Orders</h1>
       <p className="mt-2 text-sm text-neutral-500">Demo tracking: each order moves one step every 30 seconds.</p>
       {orders.length === 0 && <p className="mt-8 text-neutral-400">No orders yet. <a href="#" className="underline">Start shopping</a></p>}

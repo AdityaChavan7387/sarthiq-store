@@ -18,7 +18,7 @@ export default function ProductPage({ product, wishlist, like, onAdd, onSelect }
   const table = sizeGuide[product.type] ?? sizeGuide.clothes
 
   return (
-    <section className="px-6 md:px-16 py-8 min-h-screen">
+    <section className="page-in px-6 md:px-16 py-8 min-h-screen">
       <button onClick={() => history.back()} className="text-sm text-neutral-400 hover:text-white">← Back</button>
 
       <div className="mt-6 grid md:grid-cols-2 gap-10">

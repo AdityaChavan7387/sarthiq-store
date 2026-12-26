@@ -56,8 +56,8 @@ export default function Products({ gender, setGender, search, wishlist, like, on
       {shown.length === 0 && <p className="mt-10 text-neutral-400">Nothing matches. Try another filter.</p>}
 
       <div className="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-6">
-        {shown.map((p) => (
-          <Reveal key={p.id}>
+        {shown.map((p, i) => (
+          <Reveal key={p.id} delay={(i % 4) * 0.1}>
             <ProductCard product={p} liked={wishlist.includes(p.id)} like={like} onSelect={onSelect} />
           </Reveal>
         ))}

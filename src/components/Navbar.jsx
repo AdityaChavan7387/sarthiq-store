@@ -38,7 +38,7 @@ export default function Navbar({ count, goHome, goShop, search, setSearch, openC
           <button onClick={toggleTheme} aria-label="Switch theme" className="size-9 rounded-full border border-white/20">
             {light ? '☾' : '☀'}
           </button>
-          <button onClick={openCart} className="text-sm border border-white/20 rounded-full px-4 py-2 whitespace-nowrap">
+          <button key={count} onClick={openCart} className="bump text-sm border border-white/20 rounded-full px-4 py-2 whitespace-nowrap">
             Cart ({count})
           </button>
         </div>

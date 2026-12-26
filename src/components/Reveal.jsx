@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 
 // Tilts its content into view when you scroll to it
-export default function Reveal({ children }) {
+export default function Reveal({ children, delay = 0 }) {
   const box = useRef(null)
   const [show, setShow] = useState(false)
 
@@ -17,7 +17,7 @@ export default function Reveal({ children }) {
   }, [])
 
   return (
-    <div ref={box} className={`reveal ${show ? 'show' : ''}`}>
+    <div ref={box} className={`reveal ${show ? 'show' : ''}`} style={{ transitionDelay: `${delay}s` }}>
       {children}
     </div>
   )

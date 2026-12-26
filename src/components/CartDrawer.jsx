@@ -20,7 +20,7 @@ export default function CartDrawer({ cart, change, coupon, setCoupon, onClose, o
 
   return (
     <div onClick={onClose} className="fixed inset-0 z-50 bg-[#000]/60">
-      <aside onClick={(e) => e.stopPropagation()} className="absolute right-0 top-0 h-full w-full max-w-md bg-neutral-900 p-6 flex flex-col">
+      <aside onClick={(e) => e.stopPropagation()} className="slide-in absolute right-0 top-0 h-full w-full max-w-md bg-neutral-900 p-6 flex flex-col">
         <div className="flex justify-between">
           <h3 className="text-xl font-light">Your cart</h3>
           <button onClick={onClose} aria-label="Close cart">✕</button>

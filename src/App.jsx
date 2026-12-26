@@ -10,6 +10,7 @@ import CartDrawer from './components/CartDrawer'
 import Checkout from './components/Checkout'
 import Reveal from './components/Reveal'
 import Footer from './components/Footer'
+import Marquee from './components/Marquee'
 
 // Remembers a value in the browser, so a refresh does not lose it
 function useSaved(key, start = []) {
@@ -104,13 +105,15 @@ export default function App() {
   return (
     <main className="min-h-screen bg-neutral-950 text-white overflow-x-clip">
       <Intro />
+      <div className="progress" aria-hidden="true" />
       <Navbar count={count} goHome={() => { homeY.current = null; window.scrollTo(0, 0) }} goShop={goShop} search={search} setSearch={setSearch} openCart={() => setCartOpen(true)} light={light} toggleTheme={() => setLight(!light)} />
 
       <div hidden={isPage}>
-        <Hero onSelect={open} />
+        <Hero onSelect={open} onAdd={add} />
+        <Marquee />
         <Reveal>
           <section className="keep-dark relative mx-6 md:mx-16 h-[420px] rounded-3xl overflow-hidden">
-            <img src="/products/hero-banner.jpg" alt="Models in a clothing studio" className="w-full h-full object-cover" />
+            <img src="/products/hero-banner.jpg" alt="Models in a clothing studio" className="parallax w-full h-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-r from-[#000]/80 to-transparent flex flex-col justify-center px-8 md:px-14">
               <p className="text-sm tracking-[0.3em] text-neutral-300">THE LOOKBOOK</p>
               <h2 className="mt-3 text-4xl md:text-5xl font-light">Made to be mixed.</h2>
