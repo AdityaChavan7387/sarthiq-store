@@ -29,6 +29,7 @@ export default function App() {
   const [hash, setHash] = useState(location.hash)
   const [gender, setGender] = useState('all')
   const [search, setSearch] = useState('')
+  const [likedOnly, setLikedOnly] = useState(false)
   const [cartOpen, setCartOpen] = useState(false)
   const [paying, setPaying] = useState(null)
   const [coupon, setCoupon] = useState(false)
@@ -66,6 +67,12 @@ export default function App() {
   const open = (p) => {
     if (!isPage) homeY.current = window.scrollY
     location.hash = `/product/${p.id}`
+  }
+
+  const openWishlist = () => {
+    setLikedOnly(true)
+    setSearch('')
+    goShop('all')
   }
 
   const goShop = (g) => {
@@ -106,7 +113,7 @@ export default function App() {
     <main className="min-h-screen bg-neutral-950 text-white overflow-x-clip">
       <Intro />
       <div className="progress" aria-hidden="true" />
-      <Navbar count={count} goHome={() => { homeY.current = null; window.scrollTo(0, 0) }} goShop={goShop} search={search} setSearch={setSearch} openCart={() => setCartOpen(true)} light={light} toggleTheme={() => setLight(!light)} />
+      <Navbar count={count} likes={wishlist.length} openWishlist={openWishlist} goHome={() => { homeY.current = null; window.scrollTo(0, 0) }} goShop={goShop} search={search} setSearch={setSearch} openCart={() => setCartOpen(true)} light={light} toggleTheme={() => setLight(!light)} />
 
       <div hidden={isPage}>
         <Hero onSelect={open} onAdd={add} />
@@ -120,7 +127,7 @@ export default function App() {
             </div>
           </section>
         </Reveal>
-        <Products gender={gender} setGender={setGender} search={search} wishlist={wishlist} like={like} onSelect={open} />
+        <Products likedOnly={likedOnly} setLikedOnly={setLikedOnly} gender={gender} setGender={setGender} search={search} wishlist={wishlist} like={like} onSelect={open} />
       </div>
 
       {product && <ProductPage key={product.id} product={product} wishlist={wishlist} like={like} onAdd={add} onSelect={open} />}

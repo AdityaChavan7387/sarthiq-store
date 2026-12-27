@@ -83,3 +83,7 @@ html.light .keep-dark {
 @media (prefers-reduced-motion: reduce) {
   .rise, .pop, .page-in, .slide-in, .bump, .marquee, .parallax, .aurora i, .shine::after { animation: none; }
 }
+
+/* Headline */
+.headline { font-family: 'Playfair Display', serif; font-weight: 900; letter-spacing: -0.02em; }
+.headline .accent { font-style: italic; color: transparent; background: linear-gradient(100deg, #a97f45, #e8cfa0 45%, #b5654d); -webkit-background-clip: text; background-clip: text; }

@@ -3,10 +3,9 @@ import products from '../products'
 import ProductCard from './ProductCard'
 import Reveal from './Reveal'
 
-export default function Products({ gender, setGender, search, wishlist, like, onSelect }) {
+export default function Products({ gender, setGender, search, wishlist, like, onSelect, likedOnly, setLikedOnly }) {
   const [type, setType] = useState('all')
   const [sort, setSort] = useState('featured')
-  const [likedOnly, setLikedOnly] = useState(false)
 
   const shown = products
     .filter(
@@ -40,12 +39,13 @@ export default function Products({ gender, setGender, search, wishlist, like, on
         {chips(['all', 'top', 'jacket', 'pants', 'shoes', 'ethnic'], type, setType)}
       </div>
       <div className="mt-4 flex flex-wrap justify-between gap-4 text-sm">
-        <button
-          onClick={() => setLikedOnly(!likedOnly)}
-          className={`rounded-full px-5 py-2 border border-white/20 ${likedOnly ? 'bg-white text-black' : ''}`}
-        >
-          ♥ Wishlist ({wishlist.length})
-        </button>
+        <div>
+          {likedOnly && (
+            <button onClick={() => setLikedOnly(false)} className="rounded-full px-5 py-2 bg-white text-black">
+              Showing wishlist ✕
+            </button>
+          )}
+        </div>
         <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sort" className="bg-neutral-950 border border-white/20 rounded-full px-4 py-2">
           <option value="featured">Featured</option>
           <option value="low">Price: low to high</option>

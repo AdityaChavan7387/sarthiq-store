@@ -15,7 +15,13 @@ export default function Hero({ onSelect, onAdd }) {
   const spin = useRef({ angle: 0, down: false, x: 0, moved: 0, hover: false })
   const [active, setActive] = useState(null)
   // wait for the intro to finish on the first visit
-  const [wait] = useState(() => (sessionStorage.getItem('sarthiq-intro') ? 0.1 : 2))
+  const [wait, setWait] = useState(() => (sessionStorage.getItem('sarthiq-intro') ? 0.1 : 2))
+
+  // once the text has appeared, do not hide it again when you come back to this page
+  useEffect(() => {
+    const timer = setTimeout(() => setWait(-5), 4000)
+    return () => clearTimeout(timer)
+  }, [])
   const product = active === null ? null : featured[active]
 
   useEffect(() => {
@@ -89,10 +95,10 @@ export default function Hero({ onSelect, onAdd }) {
 
       <div className="relative z-10">
         <p className="rise text-sm tracking-[0.3em] text-neutral-500" style={rise(0)}>WINTER 2026</p>
-        <h1 className="mt-4 text-5xl md:text-7xl font-light leading-tight">
+        <h1 className="headline mt-4 text-6xl sm:text-7xl xl:text-8xl leading-[1.05]">
           {['Wear the', 'new shape.'].map((line, i) => (
-            <span key={line} className="block overflow-hidden pb-1">
-              <span className="rise block" style={rise(i + 1)}>{line}</span>
+            <span key={line} className="block overflow-hidden pb-3">
+              <span className={`rise block pr-3 ${i ? 'accent' : ''}`} style={rise(i + 1)}>{line}</span>
             </span>
           ))}
         </h1>
